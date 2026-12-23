@@ -258,12 +258,12 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 11.1 | 写测试（红灯） | `src/utils/__tests__/sse.test.ts`：跨 chunk 解析、单 chunk 多事件、CRLF + 多行 data + 坏 JSON 忽略、无空行尾部事件 `flush()` | `npm test` 失败 | ⬜ |
-| 11.2 | SSE 与聊天 API | `src/utils/sse.ts`（`createSSEParser`）；`src/api/chat.ts`（`streamChat(body, handlers, signal)`：fetch + reader + 事件分发；`!res.ok` 抛 `parseErrorResponse`；支持 Abort） | sse 测试通过 | ⬜ |
-| 11.3 | Markdown 与思考组件 | `MarkdownRenderer.tsx`（react-markdown + remark-gfm + rehype-highlight；`a` 新窗口；代码块语言标签 + 复制；表格横向滚动；`.md-content` 样式）；`ReasoningPanel.tsx`（思考中/已深度思考（用时 X 秒）、自动展开收起、灰色内容）；`ChatMessage.tsx`（用户气泡、助手消息、ReasoningPanel、流式占位、error 文案+重生成、stopped、length、content_filter、操作行复制/重新生成） | — | ⬜ |
-| 11.4 | Composer | `Composer.tsx`：textarea 自动增高（≤160px）；Enter 发送 / Shift+Enter 换行 / 输入法组合保护；「深度思考」开关；发送/停止圆形按钮；`centerSlot`、`hint` 预留 | — | ⬜ |
-| 11.5 | ChatPage 流式集成 | `send()`（无 key 时 toast；无会话先建会话；乐观追加 user+assistant 占位；事件更新：meta/reasoning/content/done/error）；`reasoningSeconds` 计时；`stop()`（abort → stopped，空内容移除占位）；`regenerate()`（仅最后一条 assistant）；切换/新建/删除会话前先 `stop()` 并等流结束；`onDone` 更新标题、置顶会话、`refreshBalance()`；自动滚动（仅在底部附近时跟随）；加载历史时 `setModel(conversation.model)` | — | ⬜ |
-| 11.6 | 验证 + 提交合并 | `npm test`、`npm run build` 通过；启动后端 + `npm run dev` 手测：流式正文、Markdown、深度思考、停止、重新生成、复制；commit；push；merge dev | 通过 | ⬜ |
+| 11.1 | 写测试（红灯） | `src/utils/__tests__/sse.test.ts`：跨 chunk 解析、单 chunk 多事件、CRLF + 多行 data + 坏 JSON 忽略、无空行尾部事件 `flush()` | `npm test` 失败 | ✅ |
+| 11.2 | SSE 与聊天 API | `src/utils/sse.ts`（`createSSEParser`）；`src/api/chat.ts`（`streamChat(body, handlers, signal)`：fetch + reader + 事件分发；`!res.ok` 抛 `parseErrorResponse`；支持 Abort） | sse 测试通过 | ✅ |
+| 11.3 | Markdown 与思考组件 | `MarkdownRenderer.tsx`（react-markdown + remark-gfm + rehype-highlight；`a` 新窗口；代码块语言标签 + 复制；表格横向滚动；`.md-content` 样式）；`ReasoningPanel.tsx`（思考中/已深度思考（用时 X 秒）、自动展开收起、灰色内容）；`ChatMessage.tsx`（用户气泡、助手消息、ReasoningPanel、流式占位、error 文案+重生成、stopped、length、content_filter、操作行复制/重新生成） | — | ✅ |
+| 11.4 | Composer | `Composer.tsx`：textarea 自动增高（≤160px）；Enter 发送 / Shift+Enter 换行 / 输入法组合保护；「深度思考」开关；发送/停止圆形按钮；`centerSlot`、`hint` 预留 | — | ✅ |
+| 11.5 | ChatPage 流式集成 | `send()`（无 key 时 toast；无会话先建会话；乐观追加 user+assistant 占位；事件更新：meta/reasoning/content/done/error）；`reasoningSeconds` 计时；`stop()`（abort → stopped，空内容移除占位）；`regenerate()`（仅最后一条 assistant）；切换/新建/删除会话前先 `stop()` 并等流结束；`onDone` 更新标题、置顶会话、`refreshBalance()`；自动滚动（仅在底部附近时跟随）；加载历史时 `setModel(conversation.model)` | — | ✅ |
+| 11.6 | 验证 + 提交合并 | `npm test`、`npm run build` 通过；启动后端 + `npm run dev` 手测：流式正文、Markdown、深度思考、停止、重新生成、复制；commit；push；merge dev | 通过 | ✅ |
 
 ### 任务 12：联网搜索前端 ｜ 分支 `feature/frontend-search`
 
