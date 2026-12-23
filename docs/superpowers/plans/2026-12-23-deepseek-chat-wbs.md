@@ -282,9 +282,9 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 13.1 | API + 组件 | `src/api/user.ts` 追加 `updateApiKey`；`ModelSelector.tsx`（MODELS 两项、向上弹出菜单、当前项打勾、点击外部关闭、disabled）；`ApiKeyDialog.tsx`（当前掩码、密码型输入+显示隐藏、保存 loading、内联错误、toast「API Key 已保存」、`onSaved`、获取 Key 提示） | — | ⬜ |
-| 13.2 | 接线 | Sidebar 加「更换 API Key」按钮；发送前无 `has_api_key` → 打开弹窗（替代仅 toast）；`onApiKeySaved` → `setBalance`；`handleModelChange`（v4 Pro 时关联网并提示）；切换会话恢复模型；Composer `centerSlot=<ModelSelector .../>` | — | ⬜ |
-| 13.3 | 验证 + 提交合并 | `npm run build` 通过；浏览器手测模型切换、余额、设置/更换 Key（无效报错、有效保存）、API Key 登录；commit；push；merge dev | 通过 | ⬜ |
+| 13.1 | API + 组件 | `src/api/user.ts` 追加 `updateApiKey`；`ModelSelector.tsx`（MODELS 两项、向上弹出菜单、当前项打勾、点击外部关闭、disabled）；`ApiKeyDialog.tsx`（当前掩码、密码型输入+显示隐藏、保存 loading、内联错误、toast「API Key 已保存」、`onSaved`、获取 Key 提示） | — | ✅ |
+| 13.2 | 接线 | Sidebar 加「更换 API Key」按钮；发送前无 `has_api_key` → 打开弹窗（替代仅 toast）；`onApiKeySaved` → `setBalance`；`handleModelChange`（v4 Pro 时关联网并提示）；切换会话恢复模型；Composer `centerSlot=<ModelSelector .../>` | — | ✅ |
+| 13.3 | 验证 + 提交合并 | `npm run build` 通过；浏览器手测模型切换、余额、设置/更换 Key（无效报错、有效保存）、API Key 登录；commit；push；merge dev | 通过 | ✅ |
 
 ---
 

@@ -8,9 +8,11 @@ import {
 } from "../api/chat";
 import * as conversationsApi from "../api/conversations";
 import { getBalance } from "../api/user";
+import { ApiKeyDialog } from "../components/ApiKeyDialog";
 import { ChatMessage } from "../components/ChatMessage";
 import { Composer } from "../components/Composer";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { ModelSelector } from "../components/ModelSelector";
 import { Sidebar } from "../components/Sidebar";
 import { useToast } from "../components/Toast";
 import { useAuth } from "../context/AuthContext";
@@ -27,6 +29,7 @@ export default function ChatPage() {
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Conversation | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [apiKeyDialogOpen, setApiKeyDialogOpen] = useState(false);
 
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
@@ -250,7 +253,8 @@ export default function ChatPage() {
     const text = input.trim();
     if (!text || streaming) return;
     if (!user?.has_api_key) {
-      toast.show("请先在左下角「更换 API Key」中填写你的 DeepSeek API Key", "error");
+      toast.show("请先设置 DeepSeek API Key", "error");
+      setApiKeyDialogOpen(true);
       return;
     }
 
@@ -338,7 +342,8 @@ export default function ChatPage() {
     const last = messages[targetIndex];
     if (targetIndex < 0 || !last || last.role !== "assistant") return;
     if (!user?.has_api_key) {
-      toast.show("请先在左下角「更换 API Key」中填写你的 DeepSeek API Key", "error");
+      toast.show("请先设置 DeepSeek API Key", "error");
+      setApiKeyDialogOpen(true);
       return;
     }
     const conversationId = activeId;
@@ -391,6 +396,21 @@ export default function ChatPage() {
     controllerRef.current?.abort();
   }, []);
 
+  const handleModelChange = useCallback(
+    (id: ModelId) => {
+      if (id === "deepseek-v4-pro" && webSearch) {
+        setWebSearch(false);
+        toast.show("联网搜索仅支持 DeepSeek-V4.1-Flash 模型", "error");
+      }
+      setModel(id);
+    },
+    [toast, webSearch],
+  );
+
+  const handleApiKeySaved = useCallback((b: BalanceInfo) => {
+    setBalance(b);
+  }, []);
+
   return (
     <div className="flex h-full bg-white">
       {sidebarOpen && (
@@ -413,6 +433,7 @@ export default function ChatPage() {
           balance={balance}
           onLogout={logout}
           username={user?.username ?? ""}
+          onOpenApiKey={() => setApiKeyDialogOpen(true)}
         />
       </div>
 
@@ -476,6 +497,9 @@ export default function ChatPage() {
               onWebSearchChange={setWebSearch}
               webSearchDisabled={model === "deepseek-v4-pro"}
               hint={model === "deepseek-v4-pro" ? "联网搜索仅支持 DeepSeek-V4.1-Flash 模型" : null}
+              centerSlot={
+                <ModelSelector value={model} onChange={handleModelChange} disabled={streaming} />
+              }
             />
           </>
         )}
@@ -491,6 +515,12 @@ export default function ChatPage() {
           onConfirm={confirmDelete}
         />
       )}
+
+      <ApiKeyDialog
+        open={apiKeyDialogOpen}
+        onClose={() => setApiKeyDialogOpen(false)}
+        onSaved={handleApiKeySaved}
+      />
     </div>
   );
 }
