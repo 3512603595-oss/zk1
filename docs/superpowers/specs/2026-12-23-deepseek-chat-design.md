@@ -347,7 +347,7 @@ data: <JSON 字符串，单行>\n
 - 模型 ID：`deepseek-flash`（界面名 `DeepSeek-V4.1-Flash`）、`deepseek-v4-pro`（界面名 `DeepSeek-V4-Pro`）。
 - 思考模式：`thinking: {"type": "enabled" | "disabled"}`（顶层字段；上游默认开启，所以关闭时必须显式传 `disabled`）。
 - 联网工具：`tools: [{"type": "deepseek_web_search"}]`；不要传 `web_search_options` 或 `response_format`；`tool_choice` 不能指定该工具。
-- 会话标题：`title: {"enabled": true}`，只在会话首轮请求携带；标题出现在最后一个 chunk 的 `delta.title`。
+- 会话标题：`title: {"enabled": true}`，只在会话首轮请求携带（**仅 `deepseek-flash` 支持**，v4 Pro 携带会 400，见 10.4；v4 Pro 首轮用回退标题）；标题出现在最后一个 chunk 的 `delta.title`。
 
 ### 10.2 流式响应解析（`stream: true`）
 
@@ -372,15 +372,19 @@ data: <JSON 字符串，单行>\n
 - `annotations` 不需要回传。
 - 不额外添加 system 提示词（保持与 DeepSeek 网页端一致；如后续需要可在服务端拼接，但不得写入数据库历史）。
 
-### 10.4 需要实测确认的点
+### 10.4 需要实测确认的点（已于 2026-12-23 用真实 Key 实测，见下表）
 
-- **`deepseek-v4-pro` 是否支持 `deepseek_web_search`**：官方联网工具指南写「请使用 deepseek-flash 模型」。实现时用真实 Key 实测：
-  - 若 v4 Pro 报错/不支持 → 前端在选 v4 Pro 时禁用「联网搜索」并提示；后端 `web_search=true` 且 `model=deepseek-v4-pro` 时返回 400 `WEB_SEARCH_REQUIRES_FLASH`。
-  - 若实测可用 → 放开限制，两模型都可联网。
-  - **实测前的暂定默认**：按「仅 Flash 可联网」实现（前端禁用 + 后端校验），实测确认可用后再放开。
-- **tools 请求中 `reasoning_content` 为空字符串是否被接受**（历史中有未开启思考的轮次）：用真实 Key 验证；若上游 400，则改为该轮不传该字段或传 `""` 以外的可行值，以保证多轮不报错。
-  - **实测前的暂定默认**：当前请求带 `tools` 时，所有历史 assistant 消息都带 `reasoning_content`（无思考内容则 `""`）、有 `server_tool_calls` 的原样带上；实测后按结果调整。
-- 实测任务作为实现期的一个独立任务（见计划文档）：用真实 Key 采集 `delta.title`、`server_tool_event`、`server_tool_calls`、`annotations` 的真实样例，验证上述两项后回填结论。
+实测脚本：`backend/scripts/probe_upstream.py`（Key 只放在本地 `backend/.env`，不入库）。
+
+| 项目 | 实测结果 | 采取的行为 |
+|---|---|---|
+| `GET /user/balance` | 200，返回 `balance_infos`（CNY `total_balance` 等） | 余额接口直接解析 |
+| `deepseek-flash` + `thinking: enabled` | 流式返回 `reasoning_content` 与 `content`；最终 chunk 带 `delta.title`（如「昆明一句话介绍」） | 按设计解析，首轮开启 `title` |
+| `deepseek-flash` + `thinking: enabled` + `tools: [{"type":"deepseek_web_search"}]` | 进入「深度思考搜索」（`kind = deep_search`）；`server_tool_event` 依次为 `step_reasoning_done` → `call_started`（`action.type` 含 `search` / `open_page` / `find_in_page`）→ `call_completed`（带 `status`、`sources` 等）；最终 chunk `delta` 带完整 `server_tool_calls`（每步含 `reasoning_content` 与 `calls`）与 `annotations`（`url_citation`）；`message.reasoning_content` 等于最后一个 `step_reasoning_done` 之后的思考，且与各步 `reasoning_content` 之和等于全部流式思考 | 按设计实现，累加器的步进逻辑与实测一致 |
+| `deepseek-v4-pro` + `tools: [{"type":"deepseek_web_search"}]` | **400**：`The server-side tool calls (deepseek_web_search, deepseek_read_url) and the title generation feature are unavailable for model deepseek-v4-pro. Please use deepseek-flash instead.` | **保持**「联网搜索仅支持 `deepseek-flash`」：前端选 v4 Pro 时禁用联网开关并提示；后端返回 400 `WEB_SEARCH_REQUIRES_FLASH` |
+| `deepseek-v4-pro` + `title: {"enabled": true}` | **400**（同上错误：title 生成也不支持 v4 Pro） | **仅对 `deepseek-flash` 发送 `title`**；v4 Pro 首轮不传 title，用 `make_fallback_title`（首条用户消息前 20 字）回退标题；测试 `test_web_search.py::test_v4_pro_first_turn_omits_title_and_falls_back` |
+| 带 `tools` 多轮：历史 assistant 回传 `reasoning_content`（最后一步）+ `server_tool_calls` | **200**，正常继续联网问答 | `build_upstream_messages` 规则保持不变 |
+| 带 `tools` 多轮：历史 assistant 的 `reasoning_content: ""`（未开启思考的轮次） | **200**，被接受 | 带 `tools` 时对所有历史 assistant 恒带 `reasoning_content`（无思考为 `""`）的规则成立 |
 
 ## 11. 前端设计
 
