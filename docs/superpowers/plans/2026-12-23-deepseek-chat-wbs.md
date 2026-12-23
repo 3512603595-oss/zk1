@@ -233,12 +233,12 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 9.1 | 生成脚手架 | `npm create vite@latest frontend -- --template react-ts`；运行依赖：react-router-dom、react-markdown、remark-gfm、rehype-highlight、highlight.js、lucide-react；开发依赖：tailwindcss、@tailwindcss/vite、vitest | 目录与 package.json 就绪 | ⬜ |
-| 9.2 | 工程配置 | `vite.config.ts`（react + tailwindcss 插件；proxy `/api`→`http://localhost:8000`；port 5173；`test.environment=node`）；package scripts（dev/build/test/preview）；`index.css`（`@import "tailwindcss"`、highlight github 样式、基础样式）；清理模板示例 | — | ⬜ |
-| 9.3 | 写测试（红灯） | `src/api/__tests__/client.test.ts`：`parseErrorResponse`（`detail.code/message`；422 数组 → `VALIDATION_ERROR`） | `npm test` 失败 | ⬜ |
-| 9.4 | 基础层 | `src/types.ts`（全部接口类型）；`src/api/client.ts`（`ApiError`、`parseErrorResponse`、token 存取、`apiRequest`、401 → 清 token + `auth:unauthorized` 事件、`auth` 选项）；`src/api/auth.ts`（register/login/loginByKey/fetchMe）；`src/context/AuthContext.tsx`；`src/components/Toast.tsx` | `npm test` 通过 | ⬜ |
-| 9.5 | 页面与路由 | `LoginPage.tsx`（账号登录 / API Key 登录两 Tab、显示隐藏密码、loading、内联错误、去注册链接）；`RegisterPage.tsx`（前端校验：用户名 3–20 无空白、密码 6–64、两次一致）；`ChatPage.tsx` 最小占位（问候 + 用户名 + 退出）；`App.tsx` 路由守卫（PublicOnly / RequireAuth / `*` 重定向）；`main.tsx` 包裹 Provider | — | ⬜ |
-| 9.6 | 验证 + 提交合并 | `npm test`、`npm run build` 通过；commit；push；merge dev | 通过 | ⬜ |
+| 9.1 | 生成脚手架 | `npm create vite@latest frontend -- --template react-ts`；运行依赖：react-router-dom、react-markdown、remark-gfm、rehype-highlight、highlight.js、lucide-react；开发依赖：tailwindcss、@tailwindcss/vite、vitest | 目录与 package.json 就绪 | ✅ |
+| 9.2 | 工程配置 | `vite.config.ts`（react + tailwindcss 插件；proxy `/api`→`http://localhost:8000`；port 5173；`test.environment=node`）；package scripts（dev/build/test/preview）；`index.css`（`@import "tailwindcss"`、highlight github 样式、基础样式）；清理模板示例 | — | ✅ |
+| 9.3 | 写测试（红灯） | `src/api/__tests__/client.test.ts`：`parseErrorResponse`（`detail.code/message`；422 数组 → `VALIDATION_ERROR`） | `npm test` 失败 | ✅ |
+| 9.4 | 基础层 | `src/types.ts`（全部接口类型）；`src/api/client.ts`（`ApiError`、`parseErrorResponse`、token 存取、`apiRequest`、401 → 清 token + `auth:unauthorized` 事件、`auth` 选项）；`src/api/auth.ts`（register/login/loginByKey/fetchMe）；`src/context/AuthContext.tsx`；`src/components/Toast.tsx` | `npm test` 通过 | ✅ |
+| 9.5 | 页面与路由 | `LoginPage.tsx`（账号登录 / API Key 登录两 Tab、显示隐藏密码、loading、内联错误、去注册链接）；`RegisterPage.tsx`（前端校验：用户名 3–20 无空白、密码 6–64、两次一致）；`ChatPage.tsx` 最小占位（问候 + 用户名 + 退出）；`App.tsx` 路由守卫（PublicOnly / RequireAuth / `*` 重定向）；`main.tsx` 包裹 Provider | — | ✅ |
+| 9.6 | 验证 + 提交合并 | `npm test`、`npm run build` 通过；commit；push；merge dev | 通过 | ✅ |
 
 ### 任务 10：聊天页骨架与会话管理 ｜ 分支 `feature/frontend-chat-shell`
 
