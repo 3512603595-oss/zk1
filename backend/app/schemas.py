@@ -128,8 +128,8 @@ class ApiKeyUpdateRequest(BaseModel):
     @classmethod
     def validate_api_key(cls, v: str) -> str:
         v = v.strip()
-        if not v or len(v) > 255:
-            raise ValueError("API Key 不能为空且长度不超过 255")
+        if not v or len(v) > 191:
+            raise ValueError("API Key 不能为空且长度不超过 191")
         return v
 
 

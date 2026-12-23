@@ -245,7 +245,7 @@
 | id | INT | PK, AUTO_INCREMENT | |
 | username | VARCHAR(50) | UNIQUE, NOT NULL | 登录名 |
 | password_hash | VARCHAR(255) | NULL | bcrypt；API Key 自动创建的账号为 NULL |
-| api_key | VARCHAR(255) | NULL, UNIQUE | DeepSeek API Key（明文，调用上游需要） |
+| api_key | VARCHAR(191) | NULL, UNIQUE | DeepSeek API Key（明文，调用上游需要）。注：MySQL 5.7 + utf8mb4 的唯一索引键长上限为 767 字节，255 会报 1071 错误，191*4=764 可行 |
 | created_at | DATETIME | NOT NULL, DEFAULT CURRENT_TIMESTAMP | |
 | updated_at | DATETIME | NOT NULL, DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | |
 
