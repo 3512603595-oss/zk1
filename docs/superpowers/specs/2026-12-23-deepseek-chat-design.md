@@ -377,7 +377,10 @@ data: <JSON 字符串，单行>\n
 - **`deepseek-v4-pro` 是否支持 `deepseek_web_search`**：官方联网工具指南写「请使用 deepseek-flash 模型」。实现时用真实 Key 实测：
   - 若 v4 Pro 报错/不支持 → 前端在选 v4 Pro 时禁用「联网搜索」并提示；后端 `web_search=true` 且 `model=deepseek-v4-pro` 时返回 400 `WEB_SEARCH_REQUIRES_FLASH`。
   - 若实测可用 → 放开限制，两模型都可联网。
+  - **实测前的暂定默认**：按「仅 Flash 可联网」实现（前端禁用 + 后端校验），实测确认可用后再放开。
 - **tools 请求中 `reasoning_content` 为空字符串是否被接受**（历史中有未开启思考的轮次）：用真实 Key 验证；若上游 400，则改为该轮不传该字段或传 `""` 以外的可行值，以保证多轮不报错。
+  - **实测前的暂定默认**：当前请求带 `tools` 时，所有历史 assistant 消息都带 `reasoning_content`（无思考内容则 `""`）、有 `server_tool_calls` 的原样带上；实测后按结果调整。
+- 实测任务作为实现期的一个独立任务（见计划文档）：用真实 Key 采集 `delta.title`、`server_tool_event`、`server_tool_calls`、`annotations` 的真实样例，验证上述两项后回填结论。
 
 ## 11. 前端设计
 
@@ -509,3 +512,13 @@ frontend/
 - 后端测试框架与覆盖范围（推荐 pytest + SQLite 内存库 + Mock 上游；至少覆盖认证、会话归属、SSE 解析核心函数）。
 - 依赖小版本锁定策略。
 - 从 design 到实现的目录细节，只要与本文档一致即可。
+
+## 17. 建造者检查后的决定与环境安排
+
+| 事项 | 决定 |
+|---|---|
+| 真实 API Key | 由用户提供一把测试用 DeepSeek API Key（只写入本地 `backend/.env`，已被 `.gitignore` 忽略，不提交仓库），用于 §10.4 实测与端到端联调；未拿到前用 Mock 上游 + 自动测试推进，不阻塞开发 |
+| Docker 环境 | Docker Desktop 4.103 已通过 winget 安装（WSL2 后端）；VirtualMachinePlatform 与 WSL 功能已启用、WSL 3.0.5 已安装；**需要重启一次电脑**后启动 Docker Desktop 并执行 `docker compose up -d --build` 做容器联调 |
+| PR 创建与合并 | 使用本机已保存的 GitHub HTTPS 凭证（`3512603595-oss`，具备 repo 权限）通过 git push + GitHub REST API 创建 `dev → main` PR 并合并 |
+| main 分支保护 | 由用户在 GitHub 网页设置：Require a pull request before merging、Do not allow bypassing（enforce admins）、关闭 Allow deletions 与 Allow force pushes |
+| 上游契约实测 | 拿到 Key 后作为独立任务执行：验证 v4 Pro + `deepseek_web_search`、带 tools 时空 `reasoning_content` 回传；采集真实 chunk 样例；结论回填本文档 §10.4 与对应代码 |
