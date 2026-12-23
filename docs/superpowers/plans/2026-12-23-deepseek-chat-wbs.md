@@ -170,11 +170,11 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 4.1 | 写测试（红灯） | `tests/test_stream_parser.py`（format_sse、content/reasoning、final chunk 捕获 title/annotations/server_tool_calls/finish_reason/usage、空 chunk）；`tests/test_deepseek_client.py`（balance ok/401、stream 解析到 `[DONE]`、401、error chunk、`map_upstream_error` 5 类）；`tests/test_chat_builder.py`（上下文规则、final_reasoning、空 error 跳过、stopped 保留、标题回退 20 字） | pytest 失败 | ⬜ |
-| 4.2 | Stream parser | `app/services/stream_parser.py`：`format_sse(event, data)`；`ChatStreamAccumulator`（`content`、`reasoning_content`、`final_reasoning`、`title`、`annotations`、`server_tool_calls`、`finish_reason`、`usage`、`feed(chunk)`） | 单测通过 | ⬜ |
-| 4.3 | DeepSeek 客户端 | `app/services/deepseek.py`：`UpstreamHTTPError`、`UpstreamStreamError`、`map_upstream_error`、`_extract_error_message`、`DeepSeekClient(base_url, transport=None)` 的 `get_balance` / `stream_chat`（httpx，超时 connect 10 / read 600 / write 30 / pool 10） | 单测通过（MockTransport） | ⬜ |
-| 4.4 | 上下文构造 | `app/services/chat_builder.py`：`build_upstream_messages(messages, tools_enabled)`（规格 §10.3 规则）；`make_fallback_title(content, limit=20)` | 单测通过 | ⬜ |
-| 4.5 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ⬜ |
+| 4.1 | 写测试（红灯） | `tests/test_stream_parser.py`（format_sse、content/reasoning、final chunk 捕获 title/annotations/server_tool_calls/finish_reason/usage、空 chunk）；`tests/test_deepseek_client.py`（balance ok/401、stream 解析到 `[DONE]`、401、error chunk、`map_upstream_error` 5 类）；`tests/test_chat_builder.py`（上下文规则、final_reasoning、空 error 跳过、stopped 保留、标题回退 20 字） | pytest 失败 | ✅ |
+| 4.2 | Stream parser | `app/services/stream_parser.py`：`format_sse(event, data)`；`ChatStreamAccumulator`（`content`、`reasoning_content`、`final_reasoning`、`title`、`annotations`、`server_tool_calls`、`finish_reason`、`usage`、`feed(chunk)`） | 单测通过 | ✅ |
+| 4.3 | DeepSeek 客户端 | `app/services/deepseek.py`：`UpstreamHTTPError`、`UpstreamStreamError`、`map_upstream_error`、`_extract_error_message`、`DeepSeekClient(base_url, transport=None)` 的 `get_balance` / `stream_chat`（httpx，超时 connect 10 / read 600 / write 30 / pool 10） | 单测通过（MockTransport） | ✅ |
+| 4.4 | 上下文构造 | `app/services/chat_builder.py`：`build_upstream_messages(messages, tools_enabled)`（规格 §10.3 规则）；`make_fallback_title(content, limit=20)` | 单测通过 | ✅ |
+| 4.5 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ✅ |
 
 ### 任务 5：聊天 SSE 端点 ｜ 分支 `feature/chat-stream`
 
