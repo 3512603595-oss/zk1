@@ -53,6 +53,8 @@ def get_db() -> Iterator[Session]:
 
 
 def init_db(retries: int = 15, delay_seconds: float = 2.0) -> None:
+    from . import models  # noqa: F401  确保所有表已注册到 Base.metadata
+
     last_exc: Exception | None = None
     for _ in range(retries):
         try:

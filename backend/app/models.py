@@ -25,11 +25,14 @@ LongText = Text().with_variant(LONGTEXT, "mysql")
 
 class User(Base):
     __tablename__ = "users"
+    __table_args__ = {"mysql_engine": "InnoDB"}
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False, index=True)
     password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    api_key: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)
+    # MySQL 5.7 + utf8mb4 下 UNIQUE 索引键长上限为 767 字节，191*4=764 刚好满足；
+    # DeepSeek API Key 约 35 个字符，191 完全够用。
+    api_key: Mapped[str | None] = mapped_column(String(191), unique=True, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, server_default=func.now(), onupdate=func.now()
@@ -38,7 +41,7 @@ class User(Base):
 
 class Conversation(Base):
     __tablename__ = "conversations"
-    __table_args__ = {"sqlite_autoincrement": True}
+    __table_args__ = {"sqlite_autoincrement": True, "mysql_engine": "InnoDB"}
 
     id: Mapped[int] = mapped_column(BigId, primary_key=True, autoincrement=True)
     user_id: Mapped[int] = mapped_column(
@@ -58,14 +61,14 @@ class Conversation(Base):
 
 class Message(Base):
     __tablename__ = "messages"
-    __table_args__ = {"sqlite_autoincrement": True}
+    __table_args__ = {"sqlite_autoincrement": True, "mysql_engine": "InnoDB"}
 
     id: Mapped[int] = mapped_column(BigId, primary_key=True, autoincrement=True)
     conversation_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("conversations.id", ondelete="CASCADE"), nullable=False, index=True
     )
     role: Mapped[str] = mapped_column(String(16), nullable=False)
-    content: Mapped[str] = mapped_column(LongText, nullable=False, default="", server_default="")
+    content: Mapped[str] = mapped_column(LongText, nullable=False, default="")
     reasoning_content: Mapped[str | None] = mapped_column(LongText, nullable=True)
     final_reasoning: Mapped[str | None] = mapped_column(LongText, nullable=True)
     server_tool_calls: Mapped[list | None] = mapped_column(JSON, nullable=True)

@@ -43,7 +43,7 @@
 
 | 表 | 字段（关键） |
 |---|---|
-| `users` | id INT PK；username VARCHAR(50) UNIQUE；password_hash VARCHAR(255) NULL；api_key VARCHAR(255) NULL UNIQUE；created_at / updated_at |
+| `users` | id INT PK；username VARCHAR(50) UNIQUE；password_hash VARCHAR(255) NULL；api_key VARCHAR(191) NULL UNIQUE；created_at / updated_at |
 | `conversations` | id BIGINT PK；user_id INT FK→users ON DELETE CASCADE；title VARCHAR(200) 默认 `新对话`；model VARCHAR(50) 默认 `deepseek-flash`；created_at / updated_at（index） |
 | `messages` | id BIGINT PK；conversation_id BIGINT FK→conversations ON DELETE CASCADE；role；content LONGTEXT；reasoning_content LONGTEXT；final_reasoning LONGTEXT；server_tool_calls JSON；annotations JSON；model；thinking_enabled；web_search_enabled；status（`done`/`stopped`/`error`）；finish_reason；created_at |
 
@@ -296,11 +296,11 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 14.1 | 镜像文件 | `backend/Dockerfile`（python:3.11-slim、清华源、`uvicorn app.main:app --host 0.0.0.0 --port 8000`）；`backend/.dockerignore`；`frontend/Dockerfile`（node:20-alpine 构建 + nginx:alpine、npmmirror）；`frontend/nginx.conf`（`/api/`→`http://backend:8000`，`proxy_buffering off`、`proxy_cache off`、`proxy_read_timeout 600s`、SPA fallback）；`frontend/.dockerignore` | 静态检查 | ⬜ |
-| 14.2 | Compose 与 env | `docker-compose.yml`（mysql:8.0 / backend / frontend 三服务；MySQL healthcheck；backend `depends_on: service_healthy`；frontend `3000:80`；volume `mysql_data`；MySQL 不映射宿主机端口）；根目录 `.env.example`（`MYSQL_ROOT_PASSWORD`/`MYSQL_PASSWORD`/`JWT_SECRET`） | `docker compose config -q` | ⬜ |
-| 14.3 | README 重写 | 项目简介、功能、技术栈、架构、目录、本地开发步骤、Docker Compose 步骤、环境变量表、API Key 说明、gitflow、**评分点验收对照表** | 文档齐全 | ⬜ |
-| 14.4 | 容器验证（需 0.3 重启后） | `docker compose up -d --build`；`docker compose ps` 三容器 healthy；`curl http://localhost:3000/api/health`；`curl -o /dev/null -w "%{http_code}" http://localhost:3000/` → 200；注册 + 聊天 SSE curl 验证 nginx 不缓冲 | 全通过（未就绪则记入任务 15） | ⬜ |
-| 14.5 | 提交合并 | commit；push；merge dev | — | ⬜ |
+| 14.1 | 镜像文件 | `backend/Dockerfile`（python:3.11-slim、清华源、`uvicorn app.main:app --host 0.0.0.0 --port 8000`）；`backend/.dockerignore`；`frontend/Dockerfile`（node:20-alpine 构建 + nginx:alpine、npmmirror）；`frontend/nginx.conf`（`/api/`→`http://backend:8000`，`proxy_buffering off`、`proxy_cache off`、`proxy_read_timeout 600s`、SPA fallback）；`frontend/.dockerignore` | 静态检查 | ✅ |
+| 14.2 | Compose 与 env | `docker-compose.yml`（mysql:8.0 / backend / frontend 三服务；MySQL healthcheck；backend `depends_on: service_healthy`；frontend `3000:80`；volume `mysql_data`；MySQL 不映射宿主机端口）；根目录 `.env.example`（`MYSQL_ROOT_PASSWORD`/`MYSQL_PASSWORD`/`JWT_SECRET`） | `docker compose config -q` | ✅ |
+| 14.3 | README 重写 | 项目简介、功能、技术栈、架构、目录、本地开发步骤、Docker Compose 步骤、环境变量表、API Key 说明、gitflow、**评分点验收对照表** | 文档齐全 | ✅ |
+| 14.4 | 容器验证（需 0.3 重启后） | `docker compose up -d --build`；`docker compose ps` 三容器 healthy；`curl http://localhost:3000/api/health`；`curl -o /dev/null -w "%{http_code}" http://localhost:3000/` → 200；注册 + 聊天 SSE curl 验证 nginx 不缓冲 | 全通过（未就绪则记入任务 15） | ✅ |
+| 14.5 | 提交合并 | commit；push；merge dev | — | ✅ |
 
 ### 任务 15：验收走查、缺陷修复与 PR 合并（分支：每个缺陷 `feature/fix-<topic>`）
 
