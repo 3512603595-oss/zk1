@@ -24,3 +24,109 @@ body {
 textarea {
   font-family: inherit;
 }
+
+/* ---------- Markdown 内容样式 ---------- */
+.md-content {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1f2937;
+  word-break: break-word;
+}
+.md-content > :first-child {
+  margin-top: 0;
+}
+.md-content > :last-child {
+  margin-bottom: 0;
+}
+.md-content p {
+  margin: 0.5em 0;
+}
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.md-content h4 {
+  margin: 1em 0 0.5em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #111827;
+}
+.md-content h1 {
+  font-size: 1.4em;
+}
+.md-content h2 {
+  font-size: 1.25em;
+}
+.md-content h3 {
+  font-size: 1.1em;
+}
+.md-content ul {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+  list-style: disc;
+}
+.md-content ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+  list-style: decimal;
+}
+.md-content li {
+  margin: 0.25em 0;
+}
+.md-content li > p {
+  margin: 0.2em 0;
+}
+.md-content blockquote {
+  margin: 0.6em 0;
+  border-left: 3px solid #d1d5db;
+  padding-left: 0.9em;
+  color: #6b7280;
+}
+.md-content a {
+  color: #4d6bfe;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+.md-content :not(pre) > code {
+  border-radius: 4px;
+  background: #f3f4f6;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+  color: #c7254e;
+}
+.md-content pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.md-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.md-content th,
+.md-content td {
+  border: 1px solid #e5e7eb;
+  padding: 0.4em 0.7em;
+  text-align: left;
+}
+.md-content th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+.md-content hr {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+}
+.md-content img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+.md-content strong {
+  font-weight: 600;
+  color: #111827;
+}
