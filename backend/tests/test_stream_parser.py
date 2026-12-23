@@ -40,3 +40,34 @@ def test_accumulator_captures_final_chunk_fields():
     assert acc.usage == {"total_tokens": 12}
     assert acc.annotations == [{"type": "url_citation"}]
     assert acc.server_tool_calls == [{"index": 0}]
+
+
+def test_accumulator_search_events_and_final_reasoning():
+    acc = ChatStreamAccumulator()
+    assert acc.feed({"choices": [{"delta": {"reasoning_content": "查一下"}}]}) == [
+        ("reasoning", {"delta": "查一下"})
+    ]
+    assert acc.feed({"choices": [{"server_tool_event": {"type": "step_reasoning_done", "step": 0}}]}) == [
+        ("search", {"type": "step_reasoning_done", "step": 0})
+    ]
+    call = {
+        "index": 0,
+        "id": "c1",
+        "type": "deepseek_web_search",
+        "kind": "search",
+        "action": {"type": "search", "queries": ["昆明天气"]},
+    }
+    ev = acc.feed({"choices": [{"server_tool_event": {"type": "call_started", "step": 0, "call": call}}]})
+    assert ev == [("search", {"type": "call_started", "step": 0, "call": call})]
+    done_call = {
+        "index": 0,
+        "id": "c1",
+        "status": "completed",
+        "sources": [{"url": "https://example.com", "title": "天气"}],
+    }
+    ev = acc.feed(
+        {"choices": [{"server_tool_event": {"type": "call_completed", "step": 0, "call": done_call}}]}
+    )
+    assert ev == [("search", {"type": "call_completed", "step": 0, "call": done_call})]
+    acc.feed({"choices": [{"delta": {"reasoning_content": "再确认"}}]})
+    assert (acc.reasoning_content, acc.final_reasoning) == ("查一下再确认", "再确认")

@@ -31,6 +31,7 @@ async def run_chat_stream(
     model: str,
     thinking: bool,
     deepseek: DeepSeekClient,
+    web_search: bool = False,
     session_factory: Callable[[], Session] = SessionLocal,
 ) -> AsyncIterator[str]:
     acc = ChatStreamAccumulator()
@@ -54,7 +55,7 @@ async def run_chat_stream(
                 annotations=acc.annotations,
                 model=model,
                 thinking_enabled=thinking,
-                web_search_enabled=False,
+                web_search_enabled=web_search,
                 status=st,
                 finish_reason=acc.finish_reason,
             )
