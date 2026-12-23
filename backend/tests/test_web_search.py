@@ -267,3 +267,25 @@ def test_v4_pro_without_web_search_is_allowed(client, auth_headers):
     with SessionLocal() as db:
         am = db.query(Message).filter_by(conversation_id=cid, role="assistant").one()
         assert am.model == "deepseek-v4-pro"
+
+
+def test_v4_pro_first_turn_omits_title_and_falls_back(client, auth_headers):
+    """实测：v4 Pro 不支持 title 生成（携带 title 参数会 400），首轮不传 title，用回退标题。"""
+    headers, cid = _setup(client, auth_headers)
+    fake = _override(
+        FakeDeepSeekClient(chunks=[{"choices": [{"delta": {"content": "好"}, "finish_reason": "stop"}]}])
+    )
+    _stream(
+        client,
+        headers,
+        {"conversation_id": cid, "content": "昆明三天旅游规划", "model": "deepseek-v4-pro"},
+    )
+    payload = fake.probes[0]["payload"]
+    assert "title" not in payload
+    assert "tools" not in payload
+
+    from app.database import SessionLocal
+    from app.models import Conversation
+
+    with SessionLocal() as db:
+        assert db.get(Conversation, cid).title == "昆明三天旅游规划"

@@ -217,11 +217,11 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 8.1 | 探测脚本 | `backend/scripts/probe_upstream.py`：读 `DEEPSEEK_PROBE_API_KEY`（或 `.env`）；5 项探针并打印 JSON 摘要（余额；flash+思考流；flash+思考+联网的 `server_tool_event` / `server_tool_calls` / `annotations` 样例；v4 Pro+联网；带 tools 的第二轮历史） | 无 Key 时给出清晰提示 | ⬜ |
-| 8.2 | 运行探针（需要 0.2） | 写入本地 `backend/.env`，运行 `.venv/Scripts/python.exe scripts/probe_upstream.py` | 5 项全部有输出、不崩溃 | ⬜ |
-| 8.3 | 回填设计文档 §10.4 | 实测结果表：v4 Pro 是否支持 `deepseek_web_search`；带 tools 时空 `reasoning_content` 是否被接受；真实 chunk 结构样例 | 文档更新 | ⬜ |
-| 8.4 | 按结论调整 | 若与暂定默认不同：调整 `routers/chat.py`、`chat_builder.py`、相关测试（及前端任务 12/13 的实现） | 全套测试绿 | ⬜ |
-| 8.5 | 提交合并 | commit；push；merge dev。**没有 Key 时：跳过 8.2–8.5，在最终交付里标为待办** | — | ⬜ |
+| 8.1 | 探测脚本 | `backend/scripts/probe_upstream.py`：读 `DEEPSEEK_PROBE_API_KEY`（或 `.env`）；5 项探针并打印 JSON 摘要（余额；flash+思考流；flash+思考+联网的 `server_tool_event` / `server_tool_calls` / `annotations` 样例；v4 Pro+联网；带 tools 的第二轮历史） | 无 Key 时给出清晰提示 | ✅ |
+| 8.2 | 运行探针（需要 0.2） | 写入本地 `backend/.env`，运行 `.venv/Scripts/python.exe scripts/probe_upstream.py` | 5 项全部有输出、不崩溃 | ✅ |
+| 8.3 | 回填设计文档 §10.4 | 实测结果表：v4 Pro 是否支持 `deepseek_web_search`；带 tools 时空 `reasoning_content` 是否被接受；真实 chunk 结构样例 | 文档更新 | ✅ |
+| 8.4 | 按结论调整 | 若与暂定默认不同：调整 `routers/chat.py`、`chat_builder.py`、相关测试（及前端任务 12/13 的实现） | 全套测试绿 | ✅ |
+| 8.5 | 提交合并 | commit；push；merge dev。**没有 Key 时：跳过 8.2–8.5，在最终交付里标为待办** | — | ✅ |
 
 ---
 

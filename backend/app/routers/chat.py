@@ -92,7 +92,9 @@ def chat_stream(
     }
     if web_search:
         upstream_payload["tools"] = [{"type": "deepseek_web_search"}]
-    if enable_title:
+    if enable_title and model == "deepseek-flash":
+        # 实测：title 生成仅支持 deepseek-flash，v4 Pro 携带会返回 400；
+        # v4 Pro 首轮不传 title，由 make_fallback_title 回退生成标题。
         upstream_payload["title"] = {"enabled": True}
 
     return StreamingResponse(
