@@ -312,9 +312,9 @@
 | 15.4 | 缺陷修复 | 每个缺陷：新建 `feature/fix-<topic>` 分支 → 先补失败测试 → 修复 → 合回 dev；commit `fix(...): ...` | 回归全绿 | ✅ |
 | 15.5 | Docker 联调（需 0.3） | 任务 14 第 4 步子任务全部通过 | 通过 | ✅ |
 | 15.6 | push dev + 创建 PR | GitHub API `POST /repos/3512603595-oss/zk1/pulls`，head `dev` → base `main`，标题「feat: DeepSeek 聊天页面（dev → main）」，正文列功能与验证；确认 201 | PR 已创建 | ✅ |
-| 15.7 | 合并 PR | `PUT .../pulls/{number}/merge` `{"merge_method":"merge"}` → 200 merged | main 更新 | ⬜ |
-| 15.8 | 核对 main 保护与分支 | `GET /branches/main/protection`（若 404 → 提醒用户按 0.1 设置）；远程存在 main/dev/feature/*；main 最新提交为 PR 的 merge commit；`git log --oneline --graph` 可追溯 | 记录核对结果 | ⬜ |
-| 15.9 | 最终交付说明 | 报告：完成项、验收结果、启动方式、**待办**（真实 Key 实测如未做、main 保护、Docker 重启验证）；推送收尾改动 | 交付用户 | ⬜ |
+| 15.7 | 合并 PR | `PUT .../pulls/{number}/merge` `{"merge_method":"merge"}` → 200 merged | main 更新 | ✅ |
+| 15.8 | 核对 main 保护与分支 | `GET /branches/main/protection`（若 404 → 提醒用户按 0.1 设置）；远程存在 main/dev/feature/*；main 最新提交为 PR 的 merge commit；`git log --oneline --graph` 可追溯 | 记录核对结果 | ✅ |
+| 15.9 | 最终交付说明 | 报告：完成项、验收结果、启动方式、**待办**（真实 Key 实测如未做、main 保护、Docker 重启验证）；推送收尾改动 | 交付用户 | ✅ |
 
 ---
 
