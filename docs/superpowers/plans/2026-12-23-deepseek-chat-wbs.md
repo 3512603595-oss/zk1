@@ -146,12 +146,12 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 2.1 | 写测试（红灯） | `tests/test_security.py`：hash/verify、None 哈希、token 往返、非法 token → None、mask；`tests/test_auth.py`：注册成功返回 token+user、重复用户名 409 `USERNAME_TAKEN`、用户名/密码校验 422、登录成功/密码错 401/未知用户 401、`/me` 200 与无 token/坏 token 401 | pytest 失败 | ⬜ |
-| 2.2 | conftest 扩充 | autouse `_clean_db`（每测清空表）；`auth_headers` 工厂 fixture | — | ⬜ |
-| 2.3 | 数据模型 | `app/models.py`：`User` / `Conversation` / `Message` 三表（字段见 3.1）；`BigId`、`LongText` 变体 | SQLite 建表成功 | ⬜ |
-| 2.4 | 安全工具与 Schema | `app/security.py`：`hash_password`、`verify_password`、`create_access_token`、`decode_access_token`、`mask_api_key`；`app/schemas.py`：`RegisterRequest`（用户名正则、密码 6–64 且 ≤72 字节）、`LoginRequest`、`UserOut`、`TokenResponse`、`serialize_user` | 单测通过 | ⬜ |
-| 2.5 | 依赖与认证路由 | `app/deps.py`：`bearer_scheme` + `get_current_user`；`app/routers/auth.py`：`POST /register`、`POST /login`、`GET /me`；`main.py` 注册路由 | 接口测试通过 | ⬜ |
-| 2.6 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ⬜ |
+| 2.1 | 写测试（红灯） | `tests/test_security.py`：hash/verify、None 哈希、token 往返、非法 token → None、mask；`tests/test_auth.py`：注册成功返回 token+user、重复用户名 409 `USERNAME_TAKEN`、用户名/密码校验 422、登录成功/密码错 401/未知用户 401、`/me` 200 与无 token/坏 token 401 | pytest 失败 | ✅ |
+| 2.2 | conftest 扩充 | autouse `_clean_db`（每测清空表）；`auth_headers` 工厂 fixture | — | ✅ |
+| 2.3 | 数据模型 | `app/models.py`：`User` / `Conversation` / `Message` 三表（字段见 3.1）；`BigId`、`LongText` 变体 | SQLite 建表成功 | ✅ |
+| 2.4 | 安全工具与 Schema | `app/security.py`：`hash_password`、`verify_password`、`create_access_token`、`decode_access_token`、`mask_api_key`；`app/schemas.py`：`RegisterRequest`（用户名正则、密码 6–64 且 ≤72 字节）、`LoginRequest`、`UserOut`、`TokenResponse`、`serialize_user` | 单测通过 | ✅ |
+| 2.5 | 依赖与认证路由 | `app/deps.py`：`bearer_scheme` + `get_current_user`；`app/routers/auth.py`：`POST /register`、`POST /login`、`GET /me`；`main.py` 注册路由 | 接口测试通过 | ✅ |
+| 2.6 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ✅ |
 
 ### 任务 3：会话 CRUD ｜ 分支 `feature/conversations`
 
