@@ -2,10 +2,12 @@ from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from .config import get_settings
 from .database import get_db
 from .errors import ApiError
 from .models import User
 from .security import decode_access_token
+from .services.deepseek import DeepSeekClient
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -23,3 +25,7 @@ def get_current_user(
     if user is None:
         raise ApiError(401, "UNAUTHORIZED", "账号不存在，请重新登录")
     return user
+
+
+def get_deepseek_client() -> DeepSeekClient:
+    return DeepSeekClient(get_settings().deepseek_base_url)
