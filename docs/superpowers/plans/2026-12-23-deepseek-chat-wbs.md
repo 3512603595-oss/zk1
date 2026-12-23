@@ -194,10 +194,10 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 6.1 | 写测试（红灯） | 追加 `test_stream_parser`（三种 `server_tool_event` 转发、`final_reasoning` 步进）；追加 `test_chat_builder`（tools 时无思考也带 `reasoning_content: ""`、无 `server_tool_calls` 键）；新建 `tests/test_web_search.py` 5 个（tools 声明+事件转发+落库、`WEB_SEARCH_REQUIRES_FLASH`、多轮 tools 回传、无 tools 仍带工具历史、v4-pro 无联网允许） | pytest 失败 | ⬜ |
-| 6.2 | 累加器扩展 | `server_tool_event`：`step_reasoning_done` → 置 `_has_step_events` 并重置步进；`call_started`/`call_completed` → 产出 `search` 事件（含 `call`） | 单测通过 | ⬜ |
-| 6.3 | 端点扩展 | `ChatStreamRequest.web_search`；`web_search` 且模型非 flash → 400 `WEB_SEARCH_REQUIRES_FLASH`；payload 加 `tools: [{"type":"deepseek_web_search"}]`；`build_upstream_messages(tools_enabled=web_search)`；`run_chat_stream(..., web_search)` 持久化 `web_search_enabled` | 接口测试 | ⬜ |
-| 6.4 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ⬜ |
+| 6.1 | 写测试（红灯） | 追加 `test_stream_parser`（三种 `server_tool_event` 转发、`final_reasoning` 步进）；追加 `test_chat_builder`（tools 时无思考也带 `reasoning_content: ""`、无 `server_tool_calls` 键）；新建 `tests/test_web_search.py` 5 个（tools 声明+事件转发+落库、`WEB_SEARCH_REQUIRES_FLASH`、多轮 tools 回传、无 tools 仍带工具历史、v4-pro 无联网允许） | pytest 失败 | ✅ |
+| 6.2 | 累加器扩展 | `server_tool_event`：`step_reasoning_done` → 置 `_has_step_events` 并重置步进；`call_started`/`call_completed` → 产出 `search` 事件（含 `call`） | 单测通过 | ✅ |
+| 6.3 | 端点扩展 | `ChatStreamRequest.web_search`；`web_search` 且模型非 flash → 400 `WEB_SEARCH_REQUIRES_FLASH`；payload 加 `tools: [{"type":"deepseek_web_search"}]`；`build_upstream_messages(tools_enabled=web_search)`；`run_chat_stream(..., web_search)` 持久化 `web_search_enabled` | 接口测试 | ✅ |
+| 6.4 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ✅ |
 
 ### 任务 7：余额、API Key 与 API Key 登录 ｜ 分支 `feature/user-api-key`
 

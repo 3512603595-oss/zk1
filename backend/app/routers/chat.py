@@ -37,6 +37,7 @@ def chat_stream(
 
     user_message_id: int | None = None
     thinking = payload.thinking
+    web_search = payload.web_search
 
     if payload.regenerate:
         last = db.scalars(
@@ -51,6 +52,7 @@ def chat_stream(
         if model not in ALLOWED_MODELS:
             model = "deepseek-flash"
         thinking = bool(last.thinking_enabled)
+        web_search = bool(last.web_search_enabled)
         db.delete(last)
         db.commit()
     else:
@@ -62,6 +64,10 @@ def chat_stream(
         model = payload.model or "deepseek-flash"
         if model not in ALLOWED_MODELS:
             raise ApiError(400, "INVALID_MODEL", "不支持的模型")
+        if web_search and model != "deepseek-flash":
+            raise ApiError(
+                400, "WEB_SEARCH_REQUIRES_FLASH", "联网搜索仅支持 DeepSeek-V4.1-Flash 模型"
+            )
         msg = Message(conversation_id=conv.id, role="user", content=content)
         db.add(msg)
         db.flush()
@@ -80,10 +86,12 @@ def chat_stream(
 
     upstream_payload = {
         "model": model,
-        "messages": build_upstream_messages(history, tools_enabled=False),
+        "messages": build_upstream_messages(history, tools_enabled=web_search),
         "stream": True,
         "thinking": {"type": "enabled" if thinking else "disabled"},
     }
+    if web_search:
+        upstream_payload["tools"] = [{"type": "deepseek_web_search"}]
     if enable_title:
         upstream_payload["title"] = {"enabled": True}
 
@@ -98,6 +106,7 @@ def chat_stream(
             fallback_title_source=last_user.content,
             model=model,
             thinking=thinking,
+            web_search=web_search,
             deepseek=ds,
         ),
         media_type="text/event-stream",

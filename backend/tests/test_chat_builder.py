@@ -50,3 +50,10 @@ def test_skips_empty_error_messages_and_keeps_stopped():
 def test_fallback_title():
     assert make_fallback_title("  昆明  三天\n旅游规划  ") == "昆明 三天 旅游规划"
     assert make_fallback_title("一" * 30) == "一" * 20
+
+
+def test_tools_enabled_seed_without_thinking_gets_empty_reasoning_content():
+    m = Message(conversation_id=1, role="assistant", content="a", reasoning_content=None, status="done")
+    out = build_upstream_messages([m], tools_enabled=True)
+    assert out[0]["reasoning_content"] == ""
+    assert "server_tool_calls" not in out[0]

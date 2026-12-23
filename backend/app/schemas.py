@@ -117,4 +117,5 @@ class ChatStreamRequest(BaseModel):
     content: str | None = None
     model: str | None = None
     thinking: bool = False
+    web_search: bool = False
     regenerate: bool = False

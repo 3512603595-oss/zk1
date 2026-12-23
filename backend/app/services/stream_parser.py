@@ -46,6 +46,17 @@ class ChatStreamAccumulator:
         if content:
             self.content += content
             events.append(("content", {"delta": content}))
+        ste = choice.get("server_tool_event")
+        if isinstance(ste, dict):
+            stype = ste.get("type")
+            if stype == "step_reasoning_done":
+                self._has_step_events = True
+                self._step_reasoning = ""
+                events.append(("search", {"type": "step_reasoning_done", "step": ste.get("step")}))
+            elif stype in ("call_started", "call_completed"):
+                events.append(
+                    ("search", {"type": stype, "step": ste.get("step"), "call": ste.get("call")})
+                )
         if delta.get("annotations") is not None:
             self.annotations = delta.get("annotations")
         if delta.get("server_tool_calls") is not None:
