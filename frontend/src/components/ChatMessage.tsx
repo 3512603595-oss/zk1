@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Check, Copy, RotateCcw } from "lucide-react";
-import type { Message } from "../types";
+import type { Message, SearchEvent } from "../types";
+import { citationLinks, insertCitationMarkers } from "../utils/citations";
+import { searchEventsFromServerToolCalls } from "../utils/searchEvents";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import { ReasoningPanel } from "./ReasoningPanel";
+import { SearchPanel } from "./SearchPanel";
 
 interface ChatMessageProps {
   message: Message;
@@ -30,6 +33,18 @@ export function ChatMessage({ message, isLastAssistant, streaming, onRegenerate 
   const showError = message.status === "error";
   const showStopped = message.status === "stopped";
 
+  const searchEvents: SearchEvent[] =
+    message.searchEvents && message.searchEvents.length > 0
+      ? message.searchEvents
+      : message.server_tool_calls && message.server_tool_calls.length > 0
+        ? searchEventsFromServerToolCalls(message.server_tool_calls)
+        : [];
+
+  const annotations = message.annotations ?? [];
+  const displayContent =
+    annotations.length > 0 ? insertCitationMarkers(message.content, annotations) : message.content;
+  const sources = annotations.length > 0 ? citationLinks(annotations) : [];
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(message.content);
@@ -51,6 +66,8 @@ export function ChatMessage({ message, isLastAssistant, streaming, onRegenerate 
         />
       )}
 
+      {searchEvents.length > 0 && <SearchPanel events={searchEvents} />}
+
       {showError ? (
         <div className="rounded-xl border border-red-100 bg-red-50/70 px-4 py-3 text-sm text-red-600">
           <div>{message.error ? `生成失败：${message.error}` : "生成失败，请重试"}</div>
@@ -65,7 +82,7 @@ export function ChatMessage({ message, isLastAssistant, streaming, onRegenerate 
           )}
         </div>
       ) : hasContent ? (
-        <MarkdownRenderer content={message.content} annotations={message.annotations} />
+        <MarkdownRenderer content={displayContent} />
       ) : isStreamingMsg ? (
         <div className="flex items-center gap-1 py-2">
           <span className="h-2 w-2 animate-pulse rounded-full bg-gray-300" />
@@ -73,6 +90,24 @@ export function ChatMessage({ message, isLastAssistant, streaming, onRegenerate 
           <span className="h-2 w-2 animate-pulse rounded-full bg-gray-300 [animation-delay:300ms]" />
         </div>
       ) : null}
+
+      {sources.length > 0 && (
+        <div className="mt-3 space-y-1 text-xs text-gray-500">
+          <div className="font-medium text-gray-600">参考来源</div>
+          {sources.map((s) => (
+            <a
+              key={`${s.n}-${s.url}`}
+              href={s.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-start gap-1.5 hover:text-[#4d6bfe]"
+            >
+              <span className="shrink-0">[{s.n}]</span>
+              <span className="truncate">{s.title}</span>
+            </a>
+          ))}
+        </div>
+      )}
 
       {message.finish_reason === "length" && (
         <p className="mt-2 text-xs text-amber-600">回答已达长度上限</p>

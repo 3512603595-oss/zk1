@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { ArrowUp, Sparkles, Square } from "lucide-react";
+import { ArrowUp, Globe, Sparkles, Square } from "lucide-react";
 
 interface ComposerProps {
   value: string;
@@ -9,6 +9,9 @@ interface ComposerProps {
   streaming: boolean;
   thinking: boolean;
   onThinkingChange(v: boolean): void;
+  webSearch: boolean;
+  onWebSearchChange(v: boolean): void;
+  webSearchDisabled?: boolean;
   disabled?: boolean;
   centerSlot?: ReactNode;
   hint?: string | null;
@@ -22,6 +25,9 @@ export function Composer({
   streaming,
   thinking,
   onThinkingChange,
+  webSearch,
+  onWebSearchChange,
+  webSearchDisabled = false,
   disabled = false,
   centerSlot,
   hint,
@@ -66,6 +72,22 @@ export function Composer({
             >
               <Sparkles className="h-3.5 w-3.5" />
               深度思考
+            </button>
+            <button
+              type="button"
+              disabled={webSearchDisabled}
+              title={webSearchDisabled ? "联网搜索仅支持 DeepSeek-V4.1-Flash 模型" : undefined}
+              onClick={() => onWebSearchChange(!webSearch)}
+              className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs transition ${
+                webSearchDisabled
+                  ? "cursor-not-allowed border-gray-200 text-gray-300"
+                  : webSearch
+                    ? "border-blue-200 bg-blue-50 text-blue-600"
+                    : "border-gray-200 text-gray-500 hover:bg-gray-50"
+              }`}
+            >
+              <Globe className="h-3.5 w-3.5" />
+              联网搜索
             </button>
           </div>
           <div className="flex items-center gap-2">
