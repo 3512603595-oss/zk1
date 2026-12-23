@@ -159,10 +159,10 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 3.1 | 写测试（红灯） | `tests/test_conversations.py`（8 个）：默认创建、非法模型 400、列表只看自己且排序、重命名与空/超长标题 422、跨用户 404（patch/delete/messages）、删除级联、消息历史字段结构 | pytest 失败 | ⬜ |
-| 3.2 | Schema 追加 | `ConversationOut`、`ConversationCreate`、`ConversationUpdate`（strip 后 1–100 字）、`ConversationListOut`、`MessageOut`、`ConversationMessagesOut` | — | ⬜ |
-| 3.3 | 会话路由 | `app/routers/conversations.py`：`GET/POST /api/conversations`、`PATCH/DELETE /{id}`、`GET /{id}/messages`；全部做归属校验（404 `CONVERSATION_NOT_FOUND`）；`INVALID_MODEL`；`main.py` 注册 | 接口测试 | ⬜ |
-| 3.4 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ⬜ |
+| 3.1 | 写测试（红灯） | `tests/test_conversations.py`（8 个）：默认创建、非法模型 400、列表只看自己且排序、重命名与空/超长标题 422、跨用户 404（patch/delete/messages）、删除级联、消息历史字段结构 | pytest 失败 | ✅ |
+| 3.2 | Schema 追加 | `ConversationOut`、`ConversationCreate`、`ConversationUpdate`（strip 后 1–100 字）、`ConversationListOut`、`MessageOut`、`ConversationMessagesOut` | — | ✅ |
+| 3.3 | 会话路由 | `app/routers/conversations.py`：`GET/POST /api/conversations`、`PATCH/DELETE /{id}`、`GET /{id}/messages`；全部做归属校验（404 `CONVERSATION_NOT_FOUND`）；`INVALID_MODEL`；`main.py` 注册 | 接口测试 | ✅ |
+| 3.4 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ✅ |
 
 ### 任务 4：DeepSeek 客户端、流解析器与上下文构造 ｜ 分支 `feature/chat-core`
 

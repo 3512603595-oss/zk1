@@ -58,3 +58,55 @@ def serialize_user(user) -> dict:
         "has_api_key": bool(user.api_key),
         "api_key_masked": mask_api_key(user.api_key),
     }
+
+
+class ConversationOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    model: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class ConversationCreate(BaseModel):
+    model: str | None = None
+
+
+class ConversationUpdate(BaseModel):
+    title: str
+
+    @field_validator("title")
+    @classmethod
+    def validate_title(cls, v: str) -> str:
+        v = v.strip()
+        if not (1 <= len(v) <= 100):
+            raise ValueError("标题长度须为 1-100 个字符")
+        return v
+
+
+class ConversationListOut(BaseModel):
+    conversations: list[ConversationOut]
+
+
+class MessageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    role: str
+    content: str
+    reasoning_content: str | None = None
+    server_tool_calls: list | None = None
+    annotations: list | None = None
+    model: str | None = None
+    thinking_enabled: bool
+    web_search_enabled: bool
+    status: str
+    finish_reason: str | None = None
+    created_at: datetime
+
+
+class ConversationMessagesOut(BaseModel):
+    conversation: ConversationOut
+    messages: list[MessageOut]

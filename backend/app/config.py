@@ -2,6 +2,8 @@ from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+ALLOWED_MODELS = ("deepseek-flash", "deepseek-v4-pro")
+
 
 class Settings(BaseSettings):
     database_url: str = "mysql+pymysql://root:root@127.0.0.1:3306/deepseek_chat?charset=utf8mb4"
