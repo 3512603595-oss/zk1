@@ -182,11 +182,11 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 5.1 | 写测试（红灯） | `tests/fakes.py`（`FakeDeepSeekClient`，记录 `probes`）；`tests/sse_helpers.py`（`read_sse`）；`tests/test_chat_stream.py`（10 个见计划：正常正文+标题、思考内容落库、回退标题与第二轮不带 title、上游 401 错误事件、校验错误、重新生成替换、无 assistant 可重生成 400、`finish_reason=length`、停止保存 partial、无内容停止不保存） | pytest 失败 | ⬜ |
-| 5.2 | Schema 与依赖 | `ChatStreamRequest`（conversation_id、content?、model?、thinking、regenerate）；`deps.get_deepseek_client` | — | ⬜ |
-| 5.3 | 流式服务 | `app/services/chat_service.py::run_chat_stream(...)`（精确签名见计划任务 5）：`meta` → 上游流转发（reasoning/content）→ `done`/`error`；`persist(status)` 落库 assistant 消息并更新会话（model/updated_at/标题）；`CancelledError`/`GeneratorExit` → 保存 `stopped`（无内容不保存） | — | ⬜ |
-| 5.4 | 聊天路由 | `app/routers/chat.py` `POST /api/chat/stream`：校验顺序与错误码（API_KEY_NOT_SET → CONVERSATION_NOT_FOUND → MESSAGE_EMPTY → MESSAGE_TOO_LONG → INVALID_MODEL）；普通发送与 regenerate 两分支；`build_upstream_messages(tools_enabled=False)`；`thinking` 映射；`title` 仅首轮；`StreamingResponse` + 响应头；`main.py` 注册 | 接口测试 | ⬜ |
-| 5.5 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ⬜ |
+| 5.1 | 写测试（红灯） | `tests/fakes.py`（`FakeDeepSeekClient`，记录 `probes`）；`tests/sse_helpers.py`（`read_sse`）；`tests/test_chat_stream.py`（10 个见计划：正常正文+标题、思考内容落库、回退标题与第二轮不带 title、上游 401 错误事件、校验错误、重新生成替换、无 assistant 可重生成 400、`finish_reason=length`、停止保存 partial、无内容停止不保存） | pytest 失败 | ✅ |
+| 5.2 | Schema 与依赖 | `ChatStreamRequest`（conversation_id、content?、model?、thinking、regenerate）；`deps.get_deepseek_client` | — | ✅ |
+| 5.3 | 流式服务 | `app/services/chat_service.py::run_chat_stream(...)`（精确签名见计划任务 5）：`meta` → 上游流转发（reasoning/content）→ `done`/`error`；`persist(status)` 落库 assistant 消息并更新会话（model/updated_at/标题）；`CancelledError`/`GeneratorExit` → 保存 `stopped`（无内容不保存） | — | ✅ |
+| 5.4 | 聊天路由 | `app/routers/chat.py` `POST /api/chat/stream`：校验顺序与错误码（API_KEY_NOT_SET → CONVERSATION_NOT_FOUND → MESSAGE_EMPTY → MESSAGE_TOO_LONG → INVALID_MODEL）；普通发送与 regenerate 两分支；`build_upstream_messages(tools_enabled=False)`；`thinking` 映射；`title` 仅首轮；`StreamingResponse` + 响应头；`main.py` 注册 | 接口测试 | ✅ |
+| 5.5 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ✅ |
 
 ### 任务 6：联网搜索与多轮工具回传 ｜ 分支 `feature/web-search`
 

@@ -110,3 +110,11 @@ class MessageOut(BaseModel):
 class ConversationMessagesOut(BaseModel):
     conversation: ConversationOut
     messages: list[MessageOut]
+
+
+class ChatStreamRequest(BaseModel):
+    conversation_id: int
+    content: str | None = None
+    model: str | None = None
+    thinking: bool = False
+    regenerate: bool = False
