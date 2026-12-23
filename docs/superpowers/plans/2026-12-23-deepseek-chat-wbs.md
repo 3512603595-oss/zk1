@@ -271,10 +271,10 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 12.1 | 写测试（红灯） | `src/utils/__tests__/searchEvents.test.ts`：flatten 事件顺序、sources 按 url 去重；`citations.test.ts`：码点位置插入、emoji 多字节、多个注释乱序、越界忽略 | `npm test` 失败 | ⬜ |
-| 12.2 | 工具函数 | `src/utils/searchEvents.ts`：`searchEventsFromServerToolCalls`、`collectSources`（含 page）、`getSourcesForMessage`；`src/utils/citations.ts`：`insertCitationMarkers`（`[n](url)` 插在 end_index，URL 括号空格转义）、`citationLinks` | 测试通过 | ⬜ |
-| 12.3 | 搜索 UI 与接入 | `SearchPanel.tsx`（call_started 行：搜索/打开网页/页内查找/阅读链接；call_completed 完成态与失败态；来源卡片去重、超 8 个展开）；`ChatMessage.tsx` 接入（SearchPanel、`insertCitationMarkers` 渲染正文、参考来源列表）；`Composer.tsx` 加「联网搜索」开关 + `webSearchDisabled` 禁用与提示；`ChatPage.tsx` 传 `web_search`、收集 `onSearch` 事件、v4 Pro 时强制关闭联网 | — | ⬜ |
-| 12.4 | 验证 + 提交合并 | `npm test`、`npm run build` 通过；浏览器手测联网搜索（搜索过程、来源、引用、v4 Pro 禁用）；commit；push；merge dev | 通过 | ⬜ |
+| 12.1 | 写测试（红灯） | `src/utils/__tests__/searchEvents.test.ts`：flatten 事件顺序、sources 按 url 去重；`citations.test.ts`：码点位置插入、emoji 多字节、多个注释乱序、越界忽略 | `npm test` 失败 | ✅ |
+| 12.2 | 工具函数 | `src/utils/searchEvents.ts`：`searchEventsFromServerToolCalls`、`collectSources`（含 page）、`getSourcesForMessage`；`src/utils/citations.ts`：`insertCitationMarkers`（`[n](url)` 插在 end_index，URL 括号空格转义）、`citationLinks` | 测试通过 | ✅ |
+| 12.3 | 搜索 UI 与接入 | `SearchPanel.tsx`（call_started 行：搜索/打开网页/页内查找/阅读链接；call_completed 完成态与失败态；来源卡片去重、超 8 个展开）；`ChatMessage.tsx` 接入（SearchPanel、`insertCitationMarkers` 渲染正文、参考来源列表）；`Composer.tsx` 加「联网搜索」开关 + `webSearchDisabled` 禁用与提示；`ChatPage.tsx` 传 `web_search`、收集 `onSearch` 事件、v4 Pro 时强制关闭联网 | — | ✅ |
+| 12.4 | 验证 + 提交合并 | `npm test`、`npm run build` 通过；浏览器手测联网搜索（搜索过程、来源、引用、v4 Pro 禁用）；commit；push；merge dev | 通过 | ✅ |
 
 ### 任务 13：模型切换、余额与更换 API Key 弹窗 ｜ 分支 `feature/frontend-model-apikey`
 

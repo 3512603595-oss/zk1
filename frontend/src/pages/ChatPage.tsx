@@ -14,7 +14,7 @@ import { ConfirmDialog } from "../components/ConfirmDialog";
 import { Sidebar } from "../components/Sidebar";
 import { useToast } from "../components/Toast";
 import { useAuth } from "../context/AuthContext";
-import type { BalanceInfo, Conversation, Message, ModelId } from "../types";
+import type { BalanceInfo, Conversation, Message, ModelId, SearchEvent } from "../types";
 
 export default function ChatPage() {
   const { user, logout } = useAuth();
@@ -31,7 +31,13 @@ export default function ChatPage() {
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const [model, setModel] = useState<ModelId>("deepseek-flash");
+  const [webSearch, setWebSearch] = useState(false);
   const [streaming, setStreaming] = useState(false);
+
+  // v4 Pro 不支持联网搜索（实测），选中时强制关闭
+  useEffect(() => {
+    if (model === "deepseek-v4-pro" && webSearch) setWebSearch(false);
+  }, [model, webSearch]);
 
   const controllerRef = useRef<AbortController | null>(null);
   const pendingRef = useRef<Promise<void> | null>(null);
@@ -201,6 +207,9 @@ export default function ChatPage() {
           return next;
         });
       };
+      const onSearch = (d: SearchEvent) => {
+        apply((m) => ({ ...m, searchEvents: [...(m.searchEvents ?? []), d] }));
+      };
       const onDone = (d: ChatStreamDone) => {
         apply((m) => ({
           ...m,
@@ -232,7 +241,7 @@ export default function ChatPage() {
       const onError = (d: ChatStreamError) => {
         apply((m) => ({ ...m, status: "error", streaming: false, error: d.message }));
       };
-      return { onMeta, onReasoning, onContent, onDone, onError };
+      return { onMeta, onReasoning, onContent, onSearch, onDone, onError };
     },
     [refreshBalance],
   );
@@ -260,6 +269,7 @@ export default function ChatPage() {
 
     const userIndex = messages.length;
     const assistantIndex = messages.length + 1;
+    const useWebSearch = webSearch && model === "deepseek-flash";
     const userMsg: Message = { id: null, role: "user", content: text };
     const placeholder: Message = {
       id: null,
@@ -270,7 +280,7 @@ export default function ChatPage() {
       status: "streaming",
       model,
       thinking_enabled: thinking,
-      web_search_enabled: false,
+      web_search_enabled: useWebSearch,
     };
     nearBottomRef.current = true;
     setMessages((prev) => [...prev, userMsg, placeholder]);
@@ -284,7 +294,7 @@ export default function ChatPage() {
     const promise = (async () => {
       try {
         await streamChat(
-          { conversation_id: cid, content: text, model, thinking, web_search: false },
+          { conversation_id: cid, content: text, model, thinking, web_search: useWebSearch },
           handlers,
           ctrl.signal,
         );
@@ -320,7 +330,7 @@ export default function ChatPage() {
       }
     })();
     pendingRef.current = promise;
-  }, [activeId, input, makeHandlers, messages.length, model, streaming, thinking, toast, user?.has_api_key]);
+  }, [activeId, input, makeHandlers, messages.length, model, streaming, thinking, toast, user?.has_api_key, webSearch]);
 
   const regenerate = useCallback(async () => {
     if (streaming || activeId == null) return;
@@ -462,6 +472,10 @@ export default function ChatPage() {
               streaming={streaming}
               thinking={thinking}
               onThinkingChange={setThinking}
+              webSearch={webSearch}
+              onWebSearchChange={setWebSearch}
+              webSearchDisabled={model === "deepseek-v4-pro"}
+              hint={model === "deepseek-v4-pro" ? "联网搜索仅支持 DeepSeek-V4.1-Flash 模型" : null}
             />
           </>
         )}
