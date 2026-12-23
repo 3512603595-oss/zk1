@@ -246,11 +246,11 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 10.1 | 写测试（红灯） | `src/utils/__tests__/format.test.ts`：`formatBalanceText` 三态（无 key / 失败 / `CNY 11.87`） | `npm test` 失败 | ⬜ |
-| 10.2 | API + 工具 | `src/utils/format.ts`；`src/api/conversations.ts`（list/create/rename/delete/getConversationMessages）；`src/api/user.ts`（`getBalance`） | 测试通过 | ⬜ |
-| 10.3 | 侧栏组件 | `Sidebar.tsx`（260px 浅灰、＋新建对话、列表滚动区、底部余额/用户名/退出）；`ConversationItem.tsx`（悬停编辑/删除图标、内联重命名 Enter/Esc/失焦、选中高亮、标题截断）；`ConfirmDialog.tsx` | — | ⬜ |
-| 10.4 | ChatPage 会话管理 | 初始加载列表 + 余额；选择会话加载历史；新建（复用空「新对话」）；重命名；删除（确认框 + 若为当前会话清空）；空状态（「我是 DeepSeek，很高兴见到你！」）；消息列表先以纯文本渲染（user 气泡 / assistant 左对齐）；`refreshBalance()`；窄屏侧栏可折叠（<768px 汉堡按钮 + 遮罩） | — | ⬜ |
-| 10.5 | 验证 + 提交合并 | `npm test`、`npm run build` 通过；commit；push；merge dev | 通过 | ⬜ |
+| 10.1 | 写测试（红灯） | `src/utils/__tests__/format.test.ts`：`formatBalanceText` 三态（无 key / 失败 / `CNY 11.87`） | `npm test` 失败 | ✅ |
+| 10.2 | API + 工具 | `src/utils/format.ts`；`src/api/conversations.ts`（list/create/rename/delete/getConversationMessages）；`src/api/user.ts`（`getBalance`） | 测试通过 | ✅ |
+| 10.3 | 侧栏组件 | `Sidebar.tsx`（260px 浅灰、＋新建对话、列表滚动区、底部余额/用户名/退出）；`ConversationItem.tsx`（悬停编辑/删除图标、内联重命名 Enter/Esc/失焦、选中高亮、标题截断）；`ConfirmDialog.tsx` | — | ✅ |
+| 10.4 | ChatPage 会话管理 | 初始加载列表 + 余额；选择会话加载历史；新建（复用空「新对话」）；重命名；删除（确认框 + 若为当前会话清空）；空状态（「我是 DeepSeek，很高兴见到你！」）；消息列表先以纯文本渲染（user 气泡 / assistant 左对齐）；`refreshBalance()`；窄屏侧栏可折叠（<768px 汉堡按钮 + 遮罩） | — | ✅ |
+| 10.5 | 验证 + 提交合并 | `npm test`、`npm run build` 通过；commit；push；merge dev | 通过 | ✅ |
 
 ### 任务 11：流式聊天、Markdown 渲染与深度思考 ｜ 分支 `feature/frontend-streaming`
 
