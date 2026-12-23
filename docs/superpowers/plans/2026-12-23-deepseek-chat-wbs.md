@@ -132,13 +132,13 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 1.1 | 建 venv 装依赖 | `backend/.venv`；`requirements.txt`（fastapi、uvicorn[standard]、sqlalchemy、pymysql、cryptography、pydantic-settings、PyJWT、bcrypt、httpx，固定版本）；`requirements-dev.txt`（pytest==x） | `pip freeze` 检查；pytest 可运行 | ⬜ |
-| 1.2 | 环境变量样例 | `backend/.env.example`：`DATABASE_URL`、`JWT_SECRET`、`JWT_EXPIRE_DAYS`、`DEEPSEEK_BASE_URL`、`CORS_ORIGINS`（占位值） | 无真实密钥 | ⬜ |
-| 1.3 | 写测试（红灯） | `tests/conftest.py`（环境变量指向 sqlite 内存库 + `client` fixture）；`tests/test_health.py::test_health_ok`（200 且 `{"status":"ok","database":"ok"}`） | pytest 失败 | ⬜ |
-| 1.4 | 配置层 | `app/config.py`：`Settings`（5 字段 + `cors_origin_list`）、`get_settings()`（lru_cache） | — | ⬜ |
-| 1.5 | 数据库层 | `app/database.py`：`Base`、`engine`（SQLite StaticPool、PRAGMA foreign_keys=ON）、`SessionLocal`、`get_db`、`init_db(retries=15, delay=2)` | — | ⬜ |
-| 1.6 | 错误与主应用 | `app/errors.py`（`ApiError` + 处理器）；`app/main.py`（lifespan→init_db、CORS、异常处理器、`GET /api/health`、`GET /api/models`） | `pytest -q` → `1 passed` | ⬜ |
-| 1.7 | 提交合并 | commit；push feature；`merge --no-ff` 回 dev；push dev | dev 有新 merge 提交 | ⬜ |
+| 1.1 | 建 venv 装依赖 | `backend/.venv`；`requirements.txt`（fastapi、uvicorn[standard]、sqlalchemy、pymysql、cryptography、pydantic-settings、PyJWT、bcrypt、httpx，固定版本）；`requirements-dev.txt`（pytest==x） | `pip freeze` 检查；pytest 可运行 | ✅ |
+| 1.2 | 环境变量样例 | `backend/.env.example`：`DATABASE_URL`、`JWT_SECRET`、`JWT_EXPIRE_DAYS`、`DEEPSEEK_BASE_URL`、`CORS_ORIGINS`（占位值） | 无真实密钥 | ✅ |
+| 1.3 | 写测试（红灯） | `tests/conftest.py`（环境变量指向 sqlite 内存库 + `client` fixture）；`tests/test_health.py::test_health_ok`（200 且 `{"status":"ok","database":"ok"}`） | pytest 失败 | ✅ |
+| 1.4 | 配置层 | `app/config.py`：`Settings`（5 字段 + `cors_origin_list`）、`get_settings()`（lru_cache） | — | ✅ |
+| 1.5 | 数据库层 | `app/database.py`：`Base`、`engine`（SQLite StaticPool、PRAGMA foreign_keys=ON）、`SessionLocal`、`get_db`、`init_db(retries=15, delay=2)` | — | ✅ |
+| 1.6 | 错误与主应用 | `app/errors.py`（`ApiError` + 处理器）；`app/main.py`（lifespan→init_db、CORS、异常处理器、`GET /api/health`、`GET /api/models`） | `pytest -q` → `1 passed` | ✅ |
+| 1.7 | 提交合并 | commit；push feature；`merge --no-ff` 回 dev；push dev | dev 有新 merge 提交 | ✅ |
 
 ### 任务 2：数据模型与账号认证 ｜ 分支 `feature/auth`
 
