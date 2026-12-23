@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from .config import get_settings
 from .database import get_db, init_db
 from .errors import ApiError, api_error_handler
-from .routers import auth, chat, conversations
+from .routers import auth, chat, conversations, user
 
 MODELS = [
     {
@@ -45,6 +45,7 @@ app.add_exception_handler(ApiError, api_error_handler)
 app.include_router(auth.router)
 app.include_router(conversations.router)
 app.include_router(chat.router)
+app.include_router(user.router)
 
 
 @app.get("/api/health")

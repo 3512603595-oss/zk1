@@ -119,3 +119,46 @@ class ChatStreamRequest(BaseModel):
     thinking: bool = False
     web_search: bool = False
     regenerate: bool = False
+
+
+class ApiKeyUpdateRequest(BaseModel):
+    api_key: str
+
+    @field_validator("api_key")
+    @classmethod
+    def validate_api_key(cls, v: str) -> str:
+        v = v.strip()
+        if not v or len(v) > 255:
+            raise ValueError("API Key 不能为空且长度不超过 255")
+        return v
+
+
+class BalanceOut(BaseModel):
+    has_api_key: bool
+    valid: bool
+    is_available: bool = False
+    currency: str | None = None
+    total_balance: str | None = None
+    granted_balance: str | None = None
+    topped_up_balance: str | None = None
+    masked_key: str | None = None
+    error: str | None = None
+
+
+class LoginByKeyRequest(BaseModel):
+    api_key: str
+
+    @field_validator("api_key")
+    @classmethod
+    def validate_api_key(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("API Key 不能为空")
+        return v
+
+
+class LoginByKeyResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserOut
+    created: bool

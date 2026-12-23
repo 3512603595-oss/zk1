@@ -205,11 +205,11 @@
 
 | 编号 | 子任务 | 产出 / 具体内容 | 验收方式 | 状态 |
 |---|---|---|---|---|
-| 7.1 | 写测试（红灯） | `tests/test_user_apikey.py`（9 个）：无 key 不调上游、绑定+余额+me 掩码、无效 key 400 不落库、网络错 502、已被他人绑定 409、余额查询 invalid 返回 valid=false、Key 登录已有账号、Key 登录自动建号 `user_`+sha8（无密码）、无效 Key 登录 400 | pytest 失败 | ⬜ |
-| 7.2 | Schema 追加 | `ApiKeyUpdateRequest`、`BalanceOut`、`LoginByKeyRequest`、`LoginByKeyResponse` | — | ⬜ |
-| 7.3 | 用户路由 | `app/routers/user.py`：`GET /api/user/balance`、`PUT /api/user/api-key`；`_parse_balance`（优先 CNY）；错误映射（401/403 → valid=false 或 400；其他上游/网络 → 502）；冲突 409；`main.py` 注册 | 接口测试 | ⬜ |
-| 7.4 | API Key 登录 | `routers/auth.py` 追加 `POST /api/auth/login-by-key`：验证 Key → 查找或创建 `user_<sha256前8>`（`password_hash=None`）→ 返回 `created` | 接口测试 | ⬜ |
-| 7.5 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ⬜ |
+| 7.1 | 写测试（红灯） | `tests/test_user_apikey.py`（9 个）：无 key 不调上游、绑定+余额+me 掩码、无效 key 400 不落库、网络错 502、已被他人绑定 409、余额查询 invalid 返回 valid=false、Key 登录已有账号、Key 登录自动建号 `user_`+sha8（无密码）、无效 Key 登录 400 | pytest 失败 | ✅ |
+| 7.2 | Schema 追加 | `ApiKeyUpdateRequest`、`BalanceOut`、`LoginByKeyRequest`、`LoginByKeyResponse` | — | ✅ |
+| 7.3 | 用户路由 | `app/routers/user.py`：`GET /api/user/balance`、`PUT /api/user/api-key`；`_parse_balance`（优先 CNY）；错误映射（401/403 → valid=false 或 400；其他上游/网络 → 502）；冲突 409；`main.py` 注册 | 接口测试 | ✅ |
+| 7.4 | API Key 登录 | `routers/auth.py` 追加 `POST /api/auth/login-by-key`：验证 Key → 查找或创建 `user_<sha256前8>`（`password_hash=None`）→ 返回 `created` | 接口测试 | ✅ |
+| 7.5 | 绿灯 + 提交合并 | `pytest -q` 全绿；commit；push；merge dev | 全绿 | ✅ |
 
 ### 任务 8：上游契约实测（真实 Key）｜ 分支 `feature/upstream-probe`
 
